@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ewed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Epilogue', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+              script: ['Great Vibes', 'cursive'],
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      html {
+        font-size: 10px;
+      }
+      @media print {
+        @page {
+            size: landscape;
+        }
+        body, html {
+          background: white !important;
+        }
+        /* Hide everything on the page by default */
+        body * {
+          visibility: hidden;
+        }
+        /* Make the printable area and its children visible */
+        #printable-area, #printable-area * {
+          visibility: visible;
+        }
+        /* Position the printable area to fill the page */
+        #printable-area {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: auto;
+          padding: 1rem;
+          box-sizing: border-box;
+        }
+        /* Target the certificate div directly for print-specific styling */
+        #printable-area > div {
+          background-color: #ffffff !important;
+          border: 4px double #000000 !important;
+          box-shadow: none !important;
+          transform: none !important; /* Disable hover effect */
+        }
+        /* Force all text and borders within the certificate to be black for printing */
+        #printable-area > div * {
+          color: #000000 !important;
+          border-color: #000000 !important;
+        }
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "html-to-image": "https://aistudiocdn.com/html-to-image@^1.11.13"
+  }
+}
+</script>
+</head>
+<body class="bg-gray-900">
+    <div id="root"></div>
+</body>
+</html>
